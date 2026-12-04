@@ -1,4 +1,4 @@
-# Tag vX.Y.Z → tests, a release APK signed with the repository's key, and a GitHub release with
+# Tag vX.Y.Z (or Actions → Release → Run workflow with a version) → tests, a release APK signed with the repository's key, and a GitHub release with
 # the APK, its SHA-256 and the signing certificate's SHA-256.
 #
 # Secrets (Settings → Secrets and variables → Actions):
@@ -13,6 +13,11 @@ on:
   push:
     tags: ["v*"]
   workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to release, e.g. 0.2.5 (creates tag v0.2.5). Leave empty for a test build."
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -27,7 +32,8 @@ jobs:
     timeout-minutes: 30
     env:
       HAS_KEY: ${{ secrets.SIMLINE_COMMUNITY_KEYSTORE_BASE64 != '' }}
-      IS_TAG: ${{ startsWith(github.ref, 'refs/tags/v') }}
+      IS_TAG: ${{ startsWith(github.ref, 'refs/tags/v') || inputs.version != '' }}
+      TAG: ${{ inputs.version != '' && format('v{0}', inputs.version) || github.ref_name }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -45,7 +51,7 @@ jobs:
         id: version
         run: |
           if [[ "$IS_TAG" == "true" ]]; then
-            [[ "$GITHUB_REF_NAME" =~ ^v([0-9]+)\.([0-9]+)\.([0-9]+)$ ]] || { echo "tag must look like v1.2.3" >&2; exit 1; }
+            [[ "$TAG" =~ ^v([0-9]+)\.([0-9]+)\.([0-9]+)$ ]] || { echo "tag must look like v1.2.3" >&2; exit 1; }
             major=$((10#${BASH_REMATCH[1]})); minor=$((10#${BASH_REMATCH[2]})); patch=$((10#${BASH_REMATCH[3]}))
             (( minor < 100 && patch < 100 )) || { echo "minor and patch must be below 100" >&2; exit 1; }
             name="$major.$minor.$patch"; code=$(( major * 10000 + minor * 100 + patch ))
@@ -109,7 +115,7 @@ jobs:
           - APK SHA-256: \`$(cut -d' ' -f1 "$APK.sha256")\`
           - Signing certificate SHA-256: \`$(cat "$APK.signing-cert-sha256")\`
           NOTES
-          gh release create "$GITHUB_REF_NAME" --title "Simline Community $VERSION" --notes-file notes.md \
+          gh release create "$TAG" --target "$GITHUB_SHA" --title "Simline Community $VERSION" --notes-file notes.md \
             "$APK" "$APK.sha256" "$APK.signing-cert-sha256"
 
       - name: Summary
