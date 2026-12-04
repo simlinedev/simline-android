@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Debug builds only: plain http to a server on this machine or network (wrangler dev at
+     http://10.0.2.2:8787 from the emulator, or a LAN address). The Pair screen allows http only
+     for local and private addresses (link/ServerUrl.kt); release builds are https only. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

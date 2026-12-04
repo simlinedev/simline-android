@@ -1,0 +1,125 @@
+# Tag vX.Y.Z → tests, a release APK signed with the repository's key, and a GitHub release with
+# the APK, its SHA-256 and the signing certificate's SHA-256.
+#
+# Secrets (Settings → Secrets and variables → Actions):
+#   SIMLINE_COMMUNITY_KEYSTORE_BASE64    base64 of the release keystore (.jks / .p12)
+#   SIMLINE_COMMUNITY_KEYSTORE_PASSWORD
+#   SIMLINE_COMMUNITY_KEY_ALIAS
+#   SIMLINE_COMMUNITY_KEY_PASSWORD       (optional; defaults to the keystore password)
+# Without them the APK is built unsigned and kept as a workflow artifact only: no release.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      HAS_KEY: ${{ secrets.SIMLINE_COMMUNITY_KEYSTORE_BASE64 != '' }}
+      IS_TAG: ${{ startsWith(github.ref, 'refs/tags/v') }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Android SDK packages
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" --install "platforms;android-36" "build-tools;36.0.0" "platform-tools"
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Version from the tag
+        id: version
+        run: |
+          if [[ "$IS_TAG" == "true" ]]; then
+            [[ "$GITHUB_REF_NAME" =~ ^v([0-9]+)\.([0-9]+)\.([0-9]+)$ ]] || { echo "tag must look like v1.2.3" >&2; exit 1; }
+            major=$((10#${BASH_REMATCH[1]})); minor=$((10#${BASH_REMATCH[2]})); patch=$((10#${BASH_REMATCH[3]}))
+            (( minor < 100 && patch < 100 )) || { echo "minor and patch must be below 100" >&2; exit 1; }
+            name="$major.$minor.$patch"; code=$(( major * 10000 + minor * 100 + patch ))
+          else
+            name="0.0.0-dev"; code="${GITHUB_RUN_NUMBER}"
+          fi
+          echo "name=$name" >>"$GITHUB_OUTPUT"
+          echo "code=$code" >>"$GITHUB_OUTPUT"
+
+      - name: Signing key
+        if: env.HAS_KEY == 'true'
+        env:
+          KEYSTORE_BASE64: ${{ secrets.SIMLINE_COMMUNITY_KEYSTORE_BASE64 }}
+        run: |
+          base64 -d <<<"$KEYSTORE_BASE64" >"$RUNNER_TEMP/release.keystore"
+          echo "SIMLINE_COMMUNITY_KEYSTORE=$RUNNER_TEMP/release.keystore" >>"$GITHUB_ENV"
+
+      - name: Test and build
+        env:
+          SIMLINE_COMMUNITY_KEYSTORE_PASSWORD: ${{ secrets.SIMLINE_COMMUNITY_KEYSTORE_PASSWORD }}
+          SIMLINE_COMMUNITY_KEY_ALIAS: ${{ secrets.SIMLINE_COMMUNITY_KEY_ALIAS }}
+          SIMLINE_COMMUNITY_KEY_PASSWORD: ${{ secrets.SIMLINE_COMMUNITY_KEY_PASSWORD }}
+        run: |
+          ./gradlew -Psimline.versionCode=${{ steps.version.outputs.code }} -Psimline.versionName=${{ steps.version.outputs.name }} \
+            :app:testDebugUnitTest :app:assembleRelease
+
+      - name: Collect the APK
+        id: apk
+        run: |
+          build_tools="$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)"
+          mkdir -p dist
+          name="simline-community-${{ steps.version.outputs.name }}"
+          if [[ "$HAS_KEY" == "true" ]]; then
+            cp app/build/outputs/apk/release/app-release.apk "dist/$name.apk"
+            "$build_tools/apksigner" verify --min-sdk-version 26 "dist/$name.apk"
+            "$build_tools/apksigner" verify --print-certs "dist/$name.apk" | sed -n 's/.*certificate SHA-256 digest: //p' | head -1 >"dist/$name.apk.signing-cert-sha256"
+          else
+            cp app/build/outputs/apk/release/app-release-unsigned.apk "dist/$name-unsigned.apk"
+            name="$name-unsigned"
+          fi
+          scripts/check-permissions.sh "dist/$name.apk"
+          (cd dist && sha256sum "$name.apk" >"$name.apk.sha256")
+          echo "apk=dist/$name.apk" >>"$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: simline-community-${{ steps.version.outputs.name }}
+          path: dist/
+          retention-days: 30
+
+      - name: GitHub release
+        if: env.IS_TAG == 'true' && env.HAS_KEY == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APK: ${{ steps.apk.outputs.apk }}
+          VERSION: ${{ steps.version.outputs.name }}
+        run: |
+          cat >notes.md <<NOTES
+          Simline Community $VERSION for Android. Install the APK on the phone with the SIM, then pair it with your Simline server.
+
+          - APK SHA-256: \`$(cut -d' ' -f1 "$APK.sha256")\`
+          - Signing certificate SHA-256: \`$(cat "$APK.signing-cert-sha256")\`
+          NOTES
+          gh release create "$GITHUB_REF_NAME" --title "Simline Community $VERSION" --notes-file notes.md \
+            "$APK" "$APK.sha256" "$APK.signing-cert-sha256"
+
+      - name: Summary
+        if: always()
+        run: |
+          if [[ "$HAS_KEY" != "true" ]]; then
+            echo "::warning::No signing key (SIMLINE_COMMUNITY_KEYSTORE_BASE64): built an unsigned APK, kept as a workflow artifact, no release."
+            echo "Unsigned build: add the SIMLINE_COMMUNITY_* secrets to publish signed releases." >>"$GITHUB_STEP_SUMMARY"
+          elif [[ "$IS_TAG" == "true" ]]; then
+            echo "Released ${{ steps.version.outputs.name }} (versionCode ${{ steps.version.outputs.code }})." >>"$GITHUB_STEP_SUMMARY"
+          else
+            echo "Signed build of a non-tag ref: artifact only." >>"$GITHUB_STEP_SUMMARY"
+          fi

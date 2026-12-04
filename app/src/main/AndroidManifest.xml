@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SEND_SMS and RECEIVE_SMS only. Never READ_SMS, WRITE_SMS or any call log permission; any new
+  permission needs PERMISSIONS.md updated (scripts/check-permissions.sh enforces it).
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-feature android:name="android.hardware.telephony" android:required="true" />
+
+    <uses-permission android:name="android.permission.SEND_SMS" />
+    <uses-permission android:name="android.permission.RECEIVE_SMS" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_REMOTE_MESSAGING" />
+    <!-- Normal (install-time) permissions for the device link; see PERMISSIONS.md. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- Package visibility, not a permission: Tecno, Infinix and itel keep their
+         auto-start screen in Phone Master. The health screen checks it resolves before opening
+         it (ui/health/HealthChecks.kt AutoStartScreens), else opens the app's settings page. -->
+    <queries>
+        <package android:name="com.transsion.phonemaster" />
+    </queries>
+
+    <application
+        android:name=".SimlineApp"
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Simline"
+        tools:targetApi="36">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- A self-hosted server's pairing QR code: simline://pair?code={code}&server={origin}
+                 (the server's protocol, "Pairing"). Opens the Pair screen prefilled; the user still taps
+                 Connect, and the server is checked first. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="simline" android:host="pair" />
+            </intent-filter>
+        </activity>
+
+        <!-- Keeps the live link to your Simline server open. Type: remoteMessaging (texts for the
+             user's other devices). -->
+        <service
+            android:name=".link.GatewayService"
+            android:exported="false"
+            android:foregroundServiceType="remoteMessaging" />
+
+        <!-- Restart the link after reboot / app update, only if paired (link/BootReceiver). -->
+        <receiver
+            android:name=".link.BootReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- New incoming SMS only. The app never reads the existing inbox. -->
+        <receiver
+            android:name=".sms.SmsReceiver"
+            android:exported="true"
+            android:permission="android.permission.BROADCAST_SMS">
+            <intent-filter>
+                <action android:name="android.provider.Telephony.SMS_RECEIVED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Sent / delivered reports for messages this app sent. -->
+        <receiver
+            android:name=".sms.SmsStatusReceiver"
+            android:exported="false" />
+
+        <!-- "Share diagnostics": hands the report file to the share sheet with a
+             one-off read grant. Not exported; serves only cache/diagnostics/. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.diagnostics"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/diagnostics_paths" />
+        </provider>
+
+        <!-- Background catch-up uses WorkManager jobs only, never a WorkManager
+             foreground service, so its SystemForegroundService (no foregroundServiceType) is
+             removed from the merged manifest. -->
+        <service
+            android:name="androidx.work.impl.foreground.SystemForegroundService"
+            tools:node="remove" />
+    </application>
+</manifest>

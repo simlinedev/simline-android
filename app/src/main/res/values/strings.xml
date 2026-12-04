@@ -1,0 +1,323 @@
+<resources>
+    <string name="app_name">Simline Community</string>
+
+    <!-- App updates -->
+    <string name="update_required_title">Update Simline to keep texting</string>
+    <string name="update_required_body">This version of Simline is no longer supported, so this phone has stopped sending and receiving texts for your workspace. Update the app to turn it back on.</string>
+    <string name="update_required_this_version">This version</string>
+    <string name="update_required_min_version">Oldest supported</string>
+    <string name="update_required_latest_version">Latest</string>
+    <string name="update_required_queue">Texts sent to this phone in the meantime wait on the server and go out once it is updated (unless they expire first).</string>
+    <string name="update_now">Update now</string>
+    <string name="update_apk_page">Download from GitHub</string>
+    <string name="update_check_again">Check again</string>
+    <string name="update_available_title">Update available</string>
+    <string name="update_available_body">Simline %1$s is out, with fixes for this phone.</string>
+    <string name="update_short">Update</string>
+
+    <!-- Prominent disclosure, shown before the SMS permission prompt. Keep it in sync with PRIVACY.md. -->
+    <string name="disclosure_title">Turn this phone into your SMS line</string>
+    <string name="disclosure_intro">Simline connects this phone to a workspace on your Simline server so you, your apps and your AI agents can send and receive texts through this phone\'s SIM. To do that it needs SMS access.</string>
+    <string name="disclosure_send_title">Send SMS</string>
+    <string name="disclosure_send_body">Sends the text messages you or your workspace\'s automations ask it to send, from this phone\'s SIM. Standard carrier rates apply.</string>
+    <string name="disclosure_receive_title">Receive new SMS</string>
+    <string name="disclosure_receive_body">Forwards new incoming texts (sender number, message text and time) to your Simline server so you can read and reply from your other devices. You choose which: texts you filter out stay on this phone.</string>
+    <string name="disclosure_never_title">What Simline never does</string>
+    <string name="disclosure_never_body">It does not read texts already on this phone, does not access your call log, and does not sell or share your messages. Only messages sent or received after you connect are processed.</string>
+    <string name="disclosure_privacy">Texts go only to the server you pair with, encrypted in transit (https). That server\'s owner decides how long they are kept. The app has no analytics or crash reporting. Privacy: github.com/simlinedev/android</string>
+    <string name="disclosure_accept">Agree and continue</string>
+    <string name="disclosure_decline">Not now</string>
+
+    <!-- Pair (artboard 09) -->
+    <string name="pair_title">Connect this phone</string>
+    <string name="pair_body">Enter your server\'s address and the 6-character code from its dashboard, or scan the QR code.</string>
+    <string name="pair_scan_hint">Point a QR scanner or your camera at the code shown in Devices → Pair device</string>
+    <string name="pair_scan_tap">Tap to scan</string>
+    <string name="pair_scan_unavailable">No QR scanner is available. Enter the server address and the code instead.</string>
+    <string name="pair_code_label">Pairing code</string>
+    <string name="pair_connect">Connect</string>
+    <string name="pair_connecting">Connecting…</string>
+    <string name="pair_invalid">That code is wrong or has expired. Create a new one and try again.</string>
+    <string name="pair_not_simline_qr">That QR code isn\'t a Simline pairing code.</string>
+    <string name="pair_error">Couldn\'t connect: %1$s</string>
+
+    <!-- Home (artboard 10) -->
+    <string name="home_settings">Settings</string>
+    <string name="home_connected">Connected</string>
+    <string name="home_paused">Sending paused</string>
+    <string name="home_connecting">Connecting…</string>
+    <string name="home_reconnecting">Reconnecting</string>
+    <string name="home_offline">Offline</string>
+    <string name="home_unpaired">Disconnected from workspace</string>
+    <string name="home_link_body">Live link to your Simline server over WebSocket. Messages arrive instantly.</string>
+    <string name="home_link_body_paused">Connected. New messages wait on this phone until you turn sending back on.</string>
+    <plurals name="home_link_body_paused_queued">
+        <item quantity="one">Connected. %1$d message waits on this phone. Turn sending on to send it at %2$d / min.</item>
+        <item quantity="other">Connected. %1$d messages wait on this phone. Turn sending on to send them at %2$d / min.</item>
+    </plurals>
+    <string name="home_link_body_connecting">Opening the live link to Simline.</string>
+    <string name="home_link_body_retry_in">Connection lost. Retrying in %1$ds. Messages wait safely in your workspace until then.</string>
+    <string name="home_link_body_retry_now">Connection lost. Retrying now…</string>
+    <string name="home_link_body_offline">No internet connection. Simline reconnects as soon as this phone is back online.</string>
+    <string name="home_link_body_unpaired">This phone was removed from the workspace. Disconnect and pair it again.</string>
+    <string name="home_sending_enabled">Sending enabled</string>
+    <string name="home_sending_paused">Sending paused</string>
+    <string name="home_sending_switch">Allow this phone to send texts</string>
+    <string name="home_sim_line">SIM %1$d · %2$s · %3$d / min</string>
+    <string name="home_sim_line_no_sim">No SIM · test mode</string>
+    <string name="home_carrier_unknown">Carrier</string>
+    <string name="home_stat_sent">Sent today</string>
+    <string name="home_stat_received">Received</string>
+    <string name="home_stat_queued">In queue</string>
+    <string name="home_activity">Activity</string>
+    <string name="home_activity_empty">No messages yet. Texts this phone sends and receives for your workspace appear here.</string>
+    <string name="home_reliability_battery_title">Android may pause Simline</string>
+    <string name="home_reliability_battery_body">Battery optimisation is on. Tap Fix, then Battery, and choose Unrestricted (or Don\'t optimise).</string>
+    <string name="home_reliability_background_title">Background use is restricted</string>
+    <string name="home_reliability_background_body">Texts can get stuck until you open the app. Tap Fix, then Battery → Unrestricted.</string>
+    <string name="home_reliability_fix">Fix</string>
+    <!-- Shown prominently when Simline had to be woken several times in 24 h. -->
+    <string name="home_reliability_stopping_title">Android keeps stopping Simline</string>
+    <string name="home_reliability_stopping_body">Simline had to be woken up several times today. Set Simline\'s battery use to Unrestricted so texts go out right away.</string>
+    <string name="home_reliability_transsion_body">Tecno, Infinix and itel phones stop apps in the background. Four settings keep Simline running.</string>
+    <string name="home_reliability_fix_now">Fix this</string>
+    <string name="home_health_title">Keep Simline running</string>
+    <plurals name="home_health_issues">
+        <item quantity="one">%d thing to fix</item>
+        <item quantity="other">%d things to fix</item>
+    </plurals>
+    <string name="home_test_message">Send a test message</string>
+    <string name="home_unpair">Disconnect this phone</string>
+    <string name="home_unpair_confirm_title">Disconnect this phone?</string>
+    <string name="home_unpair_confirm_body">Simline stops sending and receiving texts on this phone. You can pair it again at any time.</string>
+    <string name="home_privacy">Privacy</string>
+    <string name="home_terms">License (AGPL-3.0)</string>
+    <string name="cancel">Cancel</string>
+
+    <!-- Inbound filters. Blocked texts never leave the phone. -->
+    <string name="filters_title">Incoming texts</string>
+    <string name="filters_subtitle">Choose which texts this phone forwards to your workspace. The rest stay on this phone: Simline never sees them.</string>
+    <plurals name="filters_blocked_today">
+        <item quantity="one">text not forwarded today</item>
+        <item quantity="other">texts not forwarded today</item>
+    </plurals>
+    <string name="filters_blocked_note">They stay on this phone. Simline only keeps this count, nothing about the texts.</string>
+    <string name="filters_sims_title">Forward texts received on</string>
+    <string name="filters_sims_none">No SIM selected: this phone won\'t forward any incoming text.</string>
+    <string name="filters_otp_title">Don\'t forward one-time codes</string>
+    <string name="filters_otp_body">Verification and sign-in codes (in English and French) stay on this phone.</string>
+    <string name="filters_rules_title">Rules</string>
+    <string name="filters_rules_empty">No rules: every incoming text is forwarded.</string>
+    <string name="filters_rules_empty_otp">No rules: every incoming text is forwarded, except one-time codes.</string>
+    <string name="filters_allow_note">With an Allow rule, only texts that match an Allow rule are forwarded. Allow rules win over Block rules and the one-time code setting.</string>
+    <string name="filters_add_rule">Add rule</string>
+    <string name="filters_add">Add</string>
+    <string name="filters_block">Block</string>
+    <string name="filters_allow">Allow</string>
+    <string name="filters_match_sender">Sender is</string>
+    <string name="filters_match_sender_prefix">Sender starts with</string>
+    <string name="filters_match_keyword">Text contains</string>
+    <string name="filters_value_sender">Number or name</string>
+    <string name="filters_value_word">Word or phrase</string>
+    <string name="filters_hint_sender">MyBank or +1 212 555 0142</string>
+    <string name="filters_hint_prefix">+2519</string>
+    <string name="filters_hint_keyword">promo</string>
+    <string name="filters_remove_rule">Remove rule: %1$s</string>
+    <string name="filters_sync_done">Saved. The same filters are in your Simline dashboard, on this phone\'s page.</string>
+    <string name="filters_sync_pending">Saved on this phone and applied now. They reach your dashboard the next time the phone is online.</string>
+    <string name="filters_entry_all">Every incoming text is forwarded</string>
+    <plurals name="filters_entry_rules">
+        <item quantity="one">%d filter on</item>
+        <item quantity="other">%d filters on</item>
+    </plurals>
+    <plurals name="filters_entry_blocked">
+        <item quantity="one">%d text not forwarded today</item>
+        <item quantity="other">%d texts not forwarded today</item>
+    </plurals>
+    <string name="close">Close</string>
+
+    <!-- Activity feed (artboard 10). Rows never show message text. -->
+    <string name="activity_title_queued">Queued for %1$s</string>
+    <string name="activity_title_sending">Sending to %1$s</string>
+    <string name="activity_title_sent">Sent to %1$s</string>
+    <string name="activity_title_delivered">Delivered to %1$s</string>
+    <string name="activity_title_failed">Failed to %1$s</string>
+    <string name="activity_title_received">Received from %1$s</string>
+    <string name="activity_status_queued">Queued</string>
+    <string name="activity_status_sending">Sending</string>
+    <string name="activity_status_sent">Sent</string>
+    <string name="activity_status_delivered">Delivered</string>
+    <string name="activity_status_failed">Failed</string>
+    <string name="activity_status_received">Received</string>
+    <string name="activity_status_forwarded">Received and forwarded</string>
+    <string name="activity_now">Now</string>
+    <string name="activity_minutes_ago">%1$d min ago</string>
+    <string name="activity_yesterday">Yesterday</string>
+    <string name="activity_waiting">waiting for its turn</string>
+    <string name="activity_waiting_paused">waiting, sending paused</string>
+    <string name="activity_forwarded">forwarded</string>
+    <string name="activity_not_forwarded">waiting to forward</string>
+    <plurals name="activity_parts">
+        <item quantity="one">%d part</item>
+        <item quantity="other">%d parts</item>
+    </plurals>
+    <string name="activity_sim_slot">SIM %1$d</string>
+    <string name="activity_sim_default">Default SMS SIM</string>
+    <string name="activity_detail_to">To</string>
+    <string name="activity_detail_from">From</string>
+    <string name="activity_detail_sim">SIM</string>
+    <string name="activity_detail_parts">Parts</string>
+    <string name="activity_detail_delivery_time">Delivered after</string>
+    <string name="activity_detail_error">Error</string>
+    <string name="activity_detail_time">Time</string>
+    <string name="activity_detail_simulated">Simulated in test mode: nothing left this phone.</string>
+    <string name="activity_error_unknown">error</string>
+    <string name="activity_error_no_service">no service</string>
+    <string name="activity_error_radio_off">radio off</string>
+    <string name="activity_error_limit">phone\'s sending limit reached</string>
+    <string name="activity_error_short_code">short code not allowed</string>
+    <string name="activity_error_carrier">carrier error</string>
+    <string name="activity_error_not_delivered">not delivered</string>
+    <string name="activity_error_expired">expired before sending</string>
+    <string name="activity_error_cancelled">cancelled</string>
+    <string name="activity_error_sim">SIM not available</string>
+    <string name="activity_error_lost">result lost when the app stopped</string>
+    <string name="activity_error_timeout">no answer from the radio</string>
+    <string name="activity_error_too_long">message too long</string>
+    <string name="activity_error_empty">empty message</string>
+    <string name="activity_error_rejected">rejected by the phone</string>
+
+    <!-- Test mode (no SIM) -->
+    <string name="test_mode_title">Test mode: no SIM detected</string>
+    <string name="test_mode_body">This phone has no active SIM, so it can\'t send real texts. Test messages are simulated so you can see the whole flow; nothing leaves the phone.</string>
+    <string name="simulated">simulated</string>
+
+    <!-- Health check (artboard 11) -->
+    <string name="back">Back</string>
+    <string name="health_title">Keep Simline running</string>
+    <string name="health_subtitle">Android can stop background apps. Fix these so messages never get stuck.</string>
+    <string name="health_fix">Fix</string>
+    <string name="health_ok">OK</string>
+    <string name="health_needs_attention">Needs attention</string>
+    <!-- Diagnostics export (health screen). -->
+    <string name="diagnostics_title">Diagnostics</string>
+    <string name="diagnostics_body">A log of what Simline did on this phone over the last 7 days: connections, wake-ups and message results. It never contains message text, and phone numbers are masked.</string>
+    <string name="diagnostics_share">Share diagnostics</string>
+    <string name="diagnostics_send">Send to your server</string>
+    <string name="diagnostics_sending">Sending…</string>
+    <string name="diagnostics_sent">Sent. Your server keeps it for 30 days.</string>
+    <string name="diagnostics_too_many">Already sent several times today. Try again tomorrow, or share the file instead.</string>
+    <string name="diagnostics_failed">Couldn\'t send. Check the connection, or share the file instead.</string>
+    <string name="diagnostics_send_title">Send diagnostics to your server?</string>
+    <string name="diagnostics_send_body">Your Simline server keeps this phone\'s diagnostics for 30 days, for whoever runs it to look into a problem. No message text, and phone numbers are masked.</string>
+    <string name="diagnostics_send_confirm">Send</string>
+
+    <!-- Restricted settings (Android 13+, installed from an APK, never Play). -->
+    <string name="restricted_title">Allow restricted settings first</string>
+    <string name="restricted_body">Android blocks SMS access for apps installed from a file until you allow it once in App info.</string>
+    <string name="restricted_step_1">Tap Open App info below.</string>
+    <string name="restricted_step_2">Tap ⋮ (top right), then Allow restricted settings, and confirm.</string>
+    <string name="restricted_step_3">Come back to Simline and allow SMS.</string>
+    <string name="restricted_open_app_info">Open App info</string>
+
+    <string name="health_sms_title">SMS permissions</string>
+    <string name="health_sms_ok">Send and receive new messages only</string>
+    <string name="health_sms_missing">Simline can\'t send or receive texts until you allow SMS access</string>
+    <string name="health_notifications_title">Notifications</string>
+    <string name="health_notifications_ok">Shows when Simline is running</string>
+    <string name="health_notifications_missing">Turn on so you can see when Simline is running</string>
+    <string name="health_background_title">Background use</string>
+    <string name="health_background_restricted">Restricted. Android stops Simline in the background. Set battery use to Unrestricted.</string>
+    <string name="health_battery_title">Battery optimisation</string>
+    <string name="health_battery_ok">Not restricted, Simline can stay connected</string>
+    <string name="health_battery_missing">Android may pause Simline to save battery</string>
+    <string name="health_sim_title">Default SMS SIM</string>
+    <string name="health_sim_ok">Texts go out from your default SMS SIM</string>
+    <string name="health_sim_ask">Phone asks which SIM to use each time. Pick a default SMS SIM.</string>
+    <string name="health_sim_none">No SIM detected. Test mode is on.</string>
+    <string name="health_push_title">Push wake-up</string>
+    <string name="health_push_ok">Simline can wake this phone if the connection drops</string>
+    <string name="health_push_missing">Not in this build. Simline stays connected while it runs and checks in every 15 minutes when Android stops it.</string>
+    <string name="health_test_message">Send a test message</string>
+    <string name="health_hint_samsung">Samsung: Settings → Battery → Background usage limits → Never sleeping apps → add Simline.</string>
+    <string name="health_hint_xiaomi">Xiaomi, Redmi, POCO: Settings → Apps → Simline → turn on Autostart, and set Battery saver to No restrictions.</string>
+    <string name="health_battery_dialog_title">Let Simline run in the background</string>
+    <string name="health_battery_dialog_body">Android may pause apps that run in the background to save battery. If it pauses Simline, texts wait until you open the app.\n\nOn the next screen (Simline\'s app settings), tap Battery or App battery usage and choose Unrestricted (or Don\'t optimise).\n\nNot there? Open Settings → Battery → Battery optimisation, switch the list at the top to All apps, find Simline and choose Don\'t optimise.</string>
+    <string name="health_battery_dialog_open">Open Simline\'s settings</string>
+    <string name="health_sim_dialog_title">Choose a default SMS SIM</string>
+    <string name="health_sim_dialog_body">Simline sends from your default SMS SIM. On the next screen, open SIM manager (or SIM cards) and set a SIM for SMS messages.</string>
+    <string name="health_open_settings">Open settings</string>
+
+    <!-- Maker-specific steps. Transsion: Tecno, Infinix, itel (HiOS / XOS / itel OS). -->
+    <string name="guide_transsion_title">On Tecno, Infinix and itel phones</string>
+    <string name="guide_transsion_intro">These phones stop apps in the background even with battery optimisation off. Do all four so texts keep going out.</string>
+    <string name="guide_transsion_step_battery">Simline\'s app settings → Battery → Unrestricted (or Don\'t optimise). Or: Battery optimisation → switch the list to All apps → Simline → Don\'t optimise.</string>
+    <string name="guide_transsion_step_autostart">Settings → App management (or Apps) → App launch (or Auto-start management) → Simline → Manage manually → turn on Auto-launch, Secondary launch and Run in background. On some versions: Phone Master → App management → Auto-start.</string>
+    <string name="guide_transsion_step_lock">Lock Simline in recent apps: open recent apps, pull Simline\'s card down (or long-press it) and tap Lock, so Clear all doesn\'t close it.</string>
+    <string name="guide_transsion_step_cleaner">In Phone Master, exclude Simline from automatic cleaning.</string>
+    <string name="guide_transsion_note">Menu names vary by HiOS version.</string>
+    <string name="guide_open_battery">Open Simline\'s settings</string>
+    <string name="guide_open_autostart">Open app launch settings</string>
+
+    <!-- Test message -->
+    <string name="test_message_title">Send a test message</string>
+    <string name="test_message_body">Simline sends one text from this phone to the number you enter. Use your own number to see it arrive. Standard carrier rates apply.</string>
+    <string name="test_message_number">Your phone number</string>
+    <string name="test_message_send">Send test</string>
+    <string name="test_message_text">Test from Simline: this phone can send texts for your workspace.</string>
+    <string name="test_message_no_permission">SMS permission is off. Fix it in Keep Simline running.</string>
+
+    <!-- SIMs screen -->
+    <string name="home_sims">SIMs</string>
+    <string name="sims_title">SIMs</string>
+    <string name="sims_subtitle">Every SIM in this phone. Name them, add their numbers and choose the default sender in the dashboard.</string>
+    <string name="sims_slot">SIM %1$d</string>
+    <string name="sims_unnamed">No name yet</string>
+    <string name="sims_default_sender">Default sender</string>
+    <string name="sims_sending_on">Sending on</string>
+    <string name="sims_sending_off">Sending off</string>
+    <string name="sims_phone_default">Phone\'s default SMS SIM</string>
+    <string name="sims_number_missing">Number not set</string>
+    <string name="sims_edit_in_dashboard">Edit in dashboard</string>
+    <string name="sims_none_title">No SIM ready</string>
+    <string name="sims_none_body">Insert a SIM and unlock it. Until then, test messages are simulated.</string>
+    <string name="sims_waiting">Waiting for settings from the dashboard. Every SIM can send until then.</string>
+    <string name="sims_legacy_title">Android %1$s sends from one SIM</string>
+    <string name="sims_legacy_body">On Android 8 and 9, Simline can only use the phone\'s default SMS SIM. To send from another SIM, change the default in the phone\'s SIM settings.</string>
+    <plurals name="sims_count">
+        <item quantity="one">%d SIM</item>
+        <item quantity="other">%d SIMs</item>
+    </plurals>
+    <string name="sims_entry_default">%s sends by default</string>
+    <plurals name="sims_entry_off">
+        <item quantity="one">%d off</item>
+        <item quantity="other">%d off</item>
+    </plurals>
+    <string name="sims_number_note">Simline never reads your phone number. Type it in the dashboard so others can tell your SIMs apart.</string>
+
+    <string name="notification_channel">Simline connection</string>
+    <string name="notification_title">Simline is running</string>
+    <string name="notification_text">Ready to send and receive texts for your workspace</string>
+    <plurals name="notification_sending_queued">
+        <item quantity="one">Sending · %d queued</item>
+        <item quantity="other">Sending · %d queued</item>
+    </plurals>
+    <string name="notification_paused">Paused</string>
+    <plurals name="notification_paused_queued">
+        <item quantity="one">Paused · %d queued</item>
+        <item quantity="other">Paused · %d queued</item>
+    </plurals>
+    <string name="notification_reconnecting">Reconnecting…</string>
+    <plurals name="notification_reconnecting_queued">
+        <item quantity="one">Reconnecting · %d queued</item>
+        <item quantity="other">Reconnecting · %d queued</item>
+    </plurals>
+    <string name="pair_server_label">Server address</string>
+    <string name="pair_server_placeholder">https://sms.example.com</string>
+    <string name="pair_server_missing">Enter your Simline server\'s address.</string>
+    <string name="pair_server_invalid">That isn\'t a server address. Use the address of your Simline dashboard, like https://sms.example.com.</string>
+    <string name="pair_server_needs_https">Use an https:// address.</string>
+    <string name="pair_server_unreachable">Couldn\'t reach %1$s (%2$s). Check the address and that the server is running.</string>
+    <string name="pair_server_not_simline">%1$s doesn\'t look like a Simline server. Check the address.</string>
+    <string name="pair_scan_no_app">No QR scanner app found. Scan the code with your camera app, or enter the server address and the code.</string>
+</resources>
